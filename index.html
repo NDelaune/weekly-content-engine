@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Conduit — Workflow Studio</title>
+  <meta name="description" content="Conduit is a visual workflow studio for AI agents, automation, and human approvals." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23080a0c'/%3E%3Cpath d='M9 10.5h6.5M9 10.5v8.8M16.5 21.5H23M23 21.5v-8.8' stroke='%23ccf75e' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='9' cy='10.5' r='2.5' fill='%23ccf75e'/%3E%3Ccircle cx='16.5' cy='21.5' r='2.5' fill='%23a78bfa'/%3E%3Ccircle cx='23' cy='12.7' r='2.5' fill='%23ccf75e'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Conduit home" id="brandHome">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <rect x="1" y="1" width="30" height="30" rx="9" fill="currentColor" opacity=".08"/>
+            <path d="M9 10.5h6.5M9 10.5v8.8M16.5 21.5H23M23 21.5v-8.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            <circle cx="9" cy="10.5" r="2.5" fill="currentColor"/>
+            <circle cx="16.5" cy="21.5" r="2.5" fill="#A78BFA"/>
+            <circle cx="23" cy="12.7" r="2.5" fill="currentColor"/>
+            <path d="M11 12.5l3.5 6.6M19 20l2-5.2" stroke="currentColor" stroke-width="1.2" opacity=".65"/>
+          </svg>
+        </span>
+        <span class="brand-word">conduit</span>
+        <span class="brand-beta">beta</span>
+      </a>
+      <div class="top-divider"></div>
+      <button class="workspace-pill" id="workspaceBtn" aria-label="Switch workspace">
+        <span class="workspace-avatar">A</span>
+        <span class="workspace-label">Acme Ops</span>
+        <span class="ic" data-icon="chevron-down" data-size="12"></span>
+      </button>
+      <div class="doc-header">
+        <div class="doc-title-line">
+          <input class="doc-title" id="workflowName" value="Support triage copilot" aria-label="Workflow name" spellcheck="false" />
+          <button class="doc-chevron" id="docMenuBtn" aria-label="Workflow menu"><span class="ic" data-icon="chevron-down" data-size="13"></span></button>
+        </div>
+        <div class="doc-meta">
+          <span class="meta-dot" id="metaStatusDot"></span>
+          <span id="saveStatus">Saved locally</span>
+          <span class="meta-sep">/</span>
+          <span class="env-chip" id="envChip"><span class="env-dot"></span>Sandbox</span>
+        </div>
+      </div>
+      <div class="top-spacer"></div>
+      <div class="top-actions">
+        <button class="icon-btn side-panel-btn" id="sidePanelBtn" title="Toggle workspace panel" aria-label="Toggle workspace panel" aria-controls="sidePanel" aria-expanded="false"><span class="ic" data-icon="panel-left" data-size="17"></span></button>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" title="Open menu" aria-label="Open menu"><span class="ic" data-icon="menu" data-size="18"></span></button>
+        <button class="command-pill" id="commandBtn" aria-label="Open command palette">
+          <span class="ic" data-icon="search" data-size="14"></span>
+          <span class="command-label">Search</span>
+          <kbd>⌘K</kbd>
+        </button>
+        <button class="icon-btn" id="historyBtn" title="Version history" aria-label="Version history"><span class="ic" data-icon="history" data-size="17"></span></button>
+        <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme"><span class="ic" data-icon="moon" data-size="17"></span></button>
+        <button class="icon-btn" id="shareBtn" title="Share workflow" aria-label="Share workflow"><span class="ic" data-icon="share" data-size="17"></span></button>
+        <span class="action-divider"></span>
+        <button class="btn btn-ghost" id="publishBtn"><span class="ic" data-icon="arrow-up-right" data-size="15"></span><span class="btn-label">Publish</span></button>
+        <button class="btn btn-primary" id="runBtn"><span class="ic run-ico" data-icon="play" data-size="14"></span><span id="runBtnLabel">Run</span></button>
+      </div>
+    </header>
+
+    <div class="main">
+      <nav class="rail" aria-label="Primary">
+        <div class="rail-group">
+          <button class="rail-btn is-active" data-view="builder" aria-label="Builder">
+            <span class="ic" data-icon="workflow" data-size="19"></span><span>Build</span>
+          </button>
+          <button class="rail-btn" data-view="runs" aria-label="Runs">
+            <span class="ic" data-icon="activity" data-size="19"></span><span>Runs</span>
+          </button>
+          <button class="rail-btn" data-view="insights" aria-label="Insights">
+            <span class="ic" data-icon="bar-chart" data-size="19"></span><span>Insights</span>
+          </button>
+          <button class="rail-btn" data-view="templates" aria-label="Templates">
+            <span class="ic" data-icon="layout-grid" data-size="19"></span><span>Templates</span>
+          </button>
+        </div>
+        <div class="rail-group rail-group-bottom">
+          <button class="rail-btn rail-copilot" data-action="open-copilot" aria-label="Workflow Copilot">
+            <span class="copilot-orb"><span class="ic" data-icon="sparkles" data-size="16"></span></span><span>Copilot</span>
+          </button>
+          <button class="rail-btn" id="helpBtn" aria-label="Help and shortcuts">
+            <span class="ic" data-icon="help" data-size="18"></span><span>Help</span>
+          </button>
+          <button class="avatar-btn" title="Alex Morgan" aria-label="Account">AM</button>
+        </div>
+      </nav>
+
+      <aside class="side-panel" id="sidePanel" aria-label="Workspace panel">
+        <div class="side-head">
+          <div>
+            <span class="eyebrow" id="panelEyebrow">Workspace</span>
+            <h1 id="panelTitle">Node library</h1>
+          </div>
+          <button class="icon-btn subtle" id="panelCollapseBtn" title="Collapse panel" aria-label="Collapse panel"><span class="ic" data-icon="panel-left" data-size="16"></span></button>
+        </div>
+        <div class="side-content" id="sideContent"></div>
+      </aside>
+
+      <section class="canvas-wrap" aria-label="Workflow canvas">
+        <div class="canvas" id="canvas">
+          <div class="canvas-bg" id="canvasBg"></div>
+          <div class="canvas-glow"></div>
+          <div class="world" id="world">
+            <svg class="edges" id="edges" width="5000" height="4000" aria-hidden="true">
+              <g id="edgeGroup"></g>
+              <path id="ghostEdge" class="edge-ghost" d="" />
+            </svg>
+            <div class="node-layer" id="nodeLayer"></div>
+          </div>
+
+          <div class="canvas-meta">
+            <span class="canvas-live"><span class="live-dot"></span>Canvas ready</span>
+            <span class="canvas-meta-sep"></span>
+            <span id="canvasNodeCount">5 nodes</span>
+            <span class="canvas-meta-sep"></span>
+            <span id="canvasEdgeCount">4 connections</span>
+          </div>
+
+          <div class="canvas-empty" id="canvasEmpty" hidden>
+            <div class="empty-mark"><span class="ic" data-icon="workflow" data-size="24"></span></div>
+            <h2>Your canvas is wide open</h2>
+            <p>Drop a node from the library or ask Copilot to build the first draft.</p>
+            <div class="empty-actions">
+              <button class="btn btn-primary btn-sm" data-action="add-webhook"><span class="ic" data-icon="plus" data-size="14"></span>Add a trigger</button>
+              <button class="btn btn-ghost btn-sm" data-action="open-copilot"><span class="ic" data-icon="sparkles" data-size="14"></span>Ask Copilot</button>
+            </div>
+          </div>
+
+          <div class="canvas-tools" aria-label="Canvas controls">
+            <button class="canvas-tool" id="zoomOutBtn" aria-label="Zoom out"><span class="ic" data-icon="minus" data-size="15"></span></button>
+            <button class="zoom-readout" id="zoomReadout" aria-label="Reset zoom">100%</button>
+            <button class="canvas-tool" id="zoomInBtn" aria-label="Zoom in"><span class="ic" data-icon="plus" data-size="15"></span></button>
+            <span class="tool-divider"></span>
+            <button class="canvas-tool" id="fitBtn" aria-label="Fit workflow"><span class="ic" data-icon="maximize" data-size="15"></span></button>
+            <button class="canvas-tool" id="autoLayoutBtn" aria-label="Auto layout"><span class="ic" data-icon="layout" data-size="15"></span></button>
+          </div>
+
+          <div class="minimap" id="minimapWrap">
+            <div class="minimap-head"><span>Overview</span><span id="minimapZoom">100%</span></div>
+            <svg id="minimap" viewBox="0 0 800 500" aria-hidden="true"></svg>
+          </div>
+
+          <div class="console-dock" id="consoleDock">
+            <div class="console-head" id="consoleHead" role="button" tabindex="0" aria-label="Toggle execution panel">
+              <div class="run-orb" id="runOrb"><span class="run-orb-dot"></span></div>
+              <div class="console-title-wrap">
+                <span class="console-title">Execution</span>
+                <span class="console-summary" id="consoleSummary">No runs yet — hit Run to test this flow</span>
+              </div>
+              <div class="console-head-right">
+                <span class="console-env">Local sandbox</span>
+                <span class="console-duration" id="consoleDuration"></span>
+                <button class="console-chevron" id="consoleChevron" aria-label="Expand execution panel"><span class="ic" data-icon="chevron-up" data-size="16"></span></button>
+              </div>
+              <div class="run-progress" id="runProgress"><span></span></div>
+            </div>
+            <div class="console-body">
+              <div class="console-tabs">
+                <div class="console-tab-group">
+                  <button class="console-tab is-active" data-console-tab="trace">Trace <span class="tab-count" id="traceCount">0</span></button>
+                  <button class="console-tab" data-console-tab="output">Output</button>
+                </div>
+                <div class="console-actions">
+                  <span class="console-hint"><kbd>⌘</kbd><kbd>↵</kbd> to run</span>
+                  <button class="icon-btn subtle sm" id="clearRunBtn" title="Clear execution"><span class="ic" data-icon="trash" data-size="14"></span></button>
+                </div>
+              </div>
+              <div class="console-content" id="consoleContent"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="inspector" id="inspector" aria-label="Inspector"></aside>
+    </div>
+
+    <footer class="statusbar">
+      <div class="status-left">
+        <span class="status-live"><span class="live-dot"></span>Local studio ready</span>
+        <span class="status-sep"></span>
+        <span class="status-note"><span class="ic" data-icon="cloud" data-size="12"></span> Autosaved locally</span>
+      </div>
+      <div class="status-center">
+        <span>Drag canvas to pan</span><span class="status-sep"></span><span>Scroll to zoom</span><span class="status-sep"></span><span><kbd>⌘K</kbd> commands</span>
+      </div>
+      <div class="status-right"><span id="statusNodeSummary">5 nodes</span><span class="status-sep"></span><span class="version-chip" id="versionChip">v1</span></div>
+    </footer>
+  </div>
+
+  <div class="toast-host" id="toastHost" aria-live="polite"></div>
+  <div class="context-menu" id="contextMenu" hidden></div>
+  <div class="modal-root" id="modalRoot" hidden></div>
+  <div class="screen-reader-only" id="liveRegion" aria-live="polite"></div>
+
+  <script src="icons.js"></script>
+  <script src="templates.js"></script>
+  <script src="core.js"></script>
+  <script src="run.js"></script>
+  <script src="panels.js"></script>
+  <script src="modals.js"></script>
+  <script src="dialogs.js"></script>
+  <script src="events.js"></script>
+  <script src="boot.js"></script>
+</body>
+</html>
