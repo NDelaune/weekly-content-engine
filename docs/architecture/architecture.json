@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Conduit | Browser workflow studio",
+    "subtitle": "Source snapshot 92f36a98 | select components for details",
+    "locale": "en",
+    "output": "architecture.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "ui",
+      "type": "frontend",
+      "label": "Studio interface",
+      "sublabel": "index.html / styles.css",
+      "explanation": "Application shell and visual system."
+    },
+    {
+      "id": "events",
+      "type": "backend",
+      "label": "Boot and events",
+      "sublabel": "boot.js / events.js",
+      "explanation": "Initializes the studio and handles interactions."
+    },
+    {
+      "id": "state",
+      "type": "backend",
+      "label": "Workflow state",
+      "sublabel": "core.js",
+      "explanation": "Graph edits, undo, canvas and persistence."
+    },
+    {
+      "id": "run",
+      "type": "backend",
+      "label": "Simulated execution",
+      "sublabel": "run.js",
+      "explanation": "Validates graph, routes branches and simulates run steps."
+    },
+    {
+      "id": "storage",
+      "type": "database",
+      "label": "Browser storage",
+      "sublabel": "core.js",
+      "explanation": "Workflow versions and preferences saved locally."
+    },
+    {
+      "id": "templates",
+      "type": "backend",
+      "label": "Blueprint catalog",
+      "sublabel": "templates.js / modals.js",
+      "explanation": "Templates and rule-based Copilot drafts; no model calls."
+    },
+    {
+      "id": "panels",
+      "type": "frontend",
+      "label": "Review and publish",
+      "sublabel": "panels.js / dialogs.js",
+      "explanation": "Inspector, trace, history, import/export and simulated publication."
+    }
+  ],
+  "connections": [
+    {
+      "id": "edge0",
+      "from": "ui",
+      "to": "events",
+      "label": "Interactions"
+    },
+    {
+      "id": "edge1",
+      "from": "events",
+      "to": "state",
+      "label": "Edit graph"
+    },
+    {
+      "id": "edge2",
+      "from": "state",
+      "to": "run",
+      "label": "Run graph"
+    },
+    {
+      "id": "edge3",
+      "from": "state",
+      "to": "storage",
+      "label": "Save workspace"
+    },
+    {
+      "id": "edge4",
+      "from": "state",
+      "to": "templates",
+      "label": "Choose blueprint"
+    },
+    {
+      "id": "edge5",
+      "from": "run",
+      "to": "panels",
+      "label": "Show run trace"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope and limitations",
+      "items": [
+        "Browser simulations only: AI, external actions and publication do not execute remotely."
+      ]
+    }
+  ]
+}
